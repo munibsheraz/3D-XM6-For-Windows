@@ -1,45 +1,26 @@
 # 🎧 XM6 Tracker v2
 
-Head-tracked spatial audio for Sony WH-1000XM6 headphones on Windows.
+Head-tracked spatial audio for Sony WH-1000XM6 headphones (FINALLY) for Windows.
 
 ## ✅ What you need
 
-- A Windows PC with Bluetooth
-- Sony WH-1000XM6 headphones paired and connected
 - Python 3.10 or newer
 - [VB-CABLE](https://vb-audio.com/Cable/) installed
 
-> 🚧 This is an experimental app. Python and VB-CABLE are required.
+> 🚧 This is an experimental app.
 
 ## 🛠️ First-time setup
 
 ### 1. Install VB-CABLE
 
 Download VB-CABLE, extract it, and run its installer as administrator.
-
 Restart your PC after installation.
 
 ### 2. Download this project
 
 Click **Code → Download ZIP** on GitHub, then extract the ZIP.
 
-### 3. Install the Python packages
 
-Open the extracted project folder in File Explorer.
-
-Click the address bar, type `powershell`, and press **Enter**.
-
-Run these commands one at a time:
-
-```powershell
-py -3 -m venv .venv
-```
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-You only need to do this once per PC.
 
 ## ▶️ Start listening
 
