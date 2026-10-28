@@ -21,7 +21,6 @@ Restart your PC after installation.
 Click **Code → Download ZIP** on GitHub, then extract the ZIP.
 
 
-
 ## ▶️ Start listening
 
 ### 1. Connect your headphones
@@ -30,33 +29,17 @@ Connect your WH-1000XM6 to your PC.
 
 Keep the **Windows default sound output** set to your headphones.
 
-### 2. Open the tracker
+### 2. Open the tracker and start the tracking
 
 Double-click **Start XM6.cmd**.
 
-Select your **WH-1000XM6 headphone output**, then click **Start**.
-
-Close any other version of the tracker first.
+Click **Start**.
 
 ### 3. Route your music
 
+From Windows Sound Outputs, select **CABLE 16in CH**
+
 Start playing music in Spotify, your browser, or another app.
-
-Open:
-
-**Windows Settings → System → Sound → Volume mixer**
-
-Find the app playing your music and change its output to:
-
-**CABLE Input (VB-Audio Virtual Cable)**
-
-> 💡 Change the music app’s output, not the main Windows output.
-
-### 4. Recenter
-
-Face forward and click **Recenter**.
-
-You can now adjust the sound while music is playing.
 
 ## 🎛️ Controls
 
@@ -73,7 +56,6 @@ You can now adjust the sound while music is playing.
 
 Click **Stop**.
 
-In Windows Volume mixer, change your music app’s output back to **Default** or your headphones.
 
 > ⚠️ Stopping the tracker does not reset the music app’s output automatically.
 
@@ -91,3 +73,11 @@ Empty `native-*.log` files are normal. They only contain information after certa
 The Sony tracking helper and OpenAL audio library are included under `tools`.
 
 Their license notices are included in that folder.
+
+## 🪎🪎Bonus:
+For extra punch & kick, see my settings
+![XM6 Tracker interface](images/dev_settings.png)
+Speaker Angle: 45 deg
+Speaker Height: +10 deg
+Bass: +4.0 dB
+Treble: +10.0 dB
