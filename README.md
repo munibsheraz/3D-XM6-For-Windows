@@ -31,13 +31,13 @@ Keep the **Windows default sound output** set to your headphones.
 
 ### 2. Open the tracker and start the tracking
 
-Double-click **Start XM6.cmd**.
+Double-click "**Start XM6.cmd**".
 
 Click **Start**.
 
 ### 3. Route your music
 
-From Windows Sound Outputs, select **CABLE 16in CH**
+From Windows Sound Outputs, select "**CABLE 16in CH**"
 
 Start playing music in Spotify, your browser, or another app.
 
