@@ -76,8 +76,8 @@ Their license notices are included in that folder.
 
 ## 🪎🪎Bonus:
 For extra punch & kick, see my settings
-![XM6 Tracker interface](images/dev_settings.png)
 Speaker Angle: 45 deg
 Speaker Height: +10 deg
 Bass: +4.0 dB
 Treble: +10.0 dB
+![XM6 Tracker interface](images/dev_settings.png)
