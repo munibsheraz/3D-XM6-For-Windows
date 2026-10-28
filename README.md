@@ -68,11 +68,6 @@ Click **Stop**.
 
 Empty `native-*.log` files are normal. They only contain information after certain crashes.
 
-## 📄 Credits and licenses
-
-The Sony tracking helper and OpenAL audio library are included under `tools`.
-
-Their license notices are included in that folder.
 
 ## 🪎🪎Bonus:
 For extra punch & kick, see my settings
