@@ -1,17 +1,224 @@
-# XM6 Tracker v2
+# \# 🎧 XM6 Tracker v2
 
-Run Start XM6.cmd. Select your XM6 headphones and press Start.
-In Windows Settings > System > Sound > Volume mixer, set your music app output to CABLE Input (VB-Audio Virtual Cable). Keep the Windows default output on your headphones. Close the old tracker app first; both use the same sensor port.
+# 
 
-Audio: music app -> VB-CABLE -> Python capture/bass split -> OpenAL HRTF -> headphones.
-Sensor: Sony bridge -> local UDP -> listener orientation. Sensor loss holds the last direction and does not stop audio. Recenter when tracking returns.
+# Head-tracked spatial audio for Sony WH-1000XM6 headphones on Windows.
 
-This version removes automatic Windows routing, COM dependencies, the routing watchdog, silence-meter recovery, repair elevation, and packaging infrastructure. It retains stereo bass, the spatial toggle, speaker width, and gradual recentering. Queues are bounded; buffering is larger than v1, trading some latency for scheduling tolerance.
+# 
 
-Each launch writes logs/session-*.log and logs/native-*.log; each playback session writes a tracker log. Open logs is available in the app. Audio errors remain displayed until the next Start. Stopping this app leaves your explicit music-app cable routing in place; switch that app back to Default to listen without the renderer.
+# \## ✅ What you need
 
-Requires Windows, installed VB-CABLE, connected headphones, and Python 3.10+ to recreate the environment. Dependencies: numpy, sounddevice (plus cffi and pycparser). The local .venv is already installed. The Sony helper and OpenAL DLL are reused from v1, with their license files under tools. This is an experimental local build, not a signed standalone executable.
+# 
 
-Controls: Speaker height ranges from -45� (below) to +45� (above), with 0� at ear level. Output volume ranges from 0% (mute) to 100%; default 75%. All sliders apply during playback. This volume controls the renderer, independently of Windows volume.
+# \- A Windows PC with Bluetooth
 
-Equalizer: gentle complementary bass (<200 Hz), mid (200 Hz�4 kHz), and treble (>4 kHz) bands, each +/-12 dB, processed before spatial rendering. Flat is sample-transparent. Preamp (-12 to 0 dB) provides manual boost headroom; begin with preamp lowered by your largest boost. This is not a peak limiter or a guarantee against clipping after HRTF mixing. Reset EQ returns all four controls to 0 dB.
+# \- Sony WH-1000XM6 headphones paired and connected
+
+# \- Python 3.10 or newer
+
+# \- \[VB-CABLE](https://vb-audio.com/Cable/) installed
+
+# 
+
+# > 🚧 This is an experimental app. Python and VB-CABLE are required.
+
+# 
+
+# \## 🛠️ First-time setup
+
+# 
+
+# \### 1. Install VB-CABLE
+
+# 
+
+# Download VB-CABLE, extract it, and run its installer as administrator.
+
+# 
+
+# Restart your PC after installation.
+
+# 
+
+# \### 2. Download this project
+
+# 
+
+# Click \*\*Code → Download ZIP\*\* on GitHub, then extract the ZIP.
+
+# 
+
+# \### 3. Install the Python packages
+
+# 
+
+# Open the extracted project folder in File Explorer.
+
+# 
+
+# Click the address bar, type `powershell`, and press \*\*Enter\*\*.
+
+# 
+
+# Run these commands one at a time:
+
+# 
+
+# ```powershell
+
+# py -3 -m venv .venv
+
+# ```
+
+# 
+
+# ```powershell
+
+# .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+
+# ```
+
+# 
+
+# You only need to do this once per PC.
+
+# 
+
+# \## ▶️ Start listening
+
+# 
+
+# \### 1. Connect your headphones
+
+# 
+
+# Connect your WH-1000XM6 to your PC.
+
+# 
+
+# Keep the \*\*Windows default sound output\*\* set to your headphones.
+
+# 
+
+# \### 2. Open the tracker
+
+# 
+
+# Double-click \*\*Start XM6.cmd\*\*.
+
+# 
+
+# Select your \*\*WH-1000XM6 headphone output\*\*, then click \*\*Start\*\*.
+
+# 
+
+# Close any other version of the tracker first.
+
+# 
+
+# \### 3. Route your music
+
+# 
+
+# Start playing music in Spotify, your browser, or another app.
+
+# 
+
+# Open:
+
+# 
+
+# \*\*Windows Settings → System → Sound → Volume mixer\*\*
+
+# 
+
+# Find the app playing your music and change its output to:
+
+# 
+
+# \*\*CABLE Input (VB-Audio Virtual Cable)\*\*
+
+# 
+
+# > 💡 Change the music app’s output, not the main Windows output.
+
+# 
+
+# \### 4. Recenter
+
+# 
+
+# Face forward and click \*\*Recenter\*\*.
+
+# 
+
+# You can now adjust the sound while music is playing.
+
+# 
+
+# \## 🎛️ Controls
+
+# 
+
+# \- \*\*Spatial audio:\*\* Turn the spatial effect on or off.
+
+# \- \*\*Speaker angle:\*\* Adjust the virtual speakers’ left/right positions.
+
+# \- \*\*Speaker height:\*\* Move the speakers above or below ear level.
+
+# \- \*\*Output volume:\*\* Adjust the tracker’s playback volume.
+
+# \- \*\*Bass / Mid / Treble:\*\* Adjust the tone.
+
+# \- \*\*Preamp:\*\* Lower this when boosting EQ bands.
+
+# \- \*\*Reset EQ:\*\* Return the EQ and preamp to their default settings.
+
+# \- \*\*Recenter:\*\* Set your current head direction as forward.
+
+# 
+
+# \## ⏹️ Listen without the tracker
+
+# 
+
+# Click \*\*Stop\*\*.
+
+# 
+
+# In Windows Volume mixer, change your music app’s output back to \*\*Default\*\* or your headphones.
+
+# 
+
+# > ⚠️ Stopping the tracker does not reset the music app’s output automatically.
+
+# 
+
+# \## 🔧 Having trouble?
+
+# 
+
+# \- \*\*No sound?\*\* Check that your music app uses \*\*CABLE Input\*\*, and the tracker uses your \*\*XM6 headphones\*\*.
+
+# \- \*\*Still silent?\*\* Restart playback in your music app after changing its output.
+
+# \- \*\*Tracking stopped?\*\* Reconnect your headphones, then click \*\*Recenter\*\*.
+
+# \- \*\*An error appeared?\*\* Click \*\*Open logs\*\* to find diagnostic files.
+
+# 
+
+# Empty `native-\*.log` files are normal. They only contain information after certain crashes.
+
+# 
+
+# \## 📄 Credits and licenses
+
+# 
+
+# The Sony tracking helper and OpenAL audio library are included under `tools`.
+
+# 
+
+# Their license notices are included in that folder.
+
