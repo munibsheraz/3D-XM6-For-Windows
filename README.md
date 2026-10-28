@@ -61,10 +61,8 @@ Click **Stop**.
 
 ## 🔧 Having trouble?
 
-- **No sound?** Check that your music app uses **CABLE Input**, and the tracker uses your **XM6 headphones**.
-- **Still silent?** Restart playback in your music app after changing its output.
+- **No sound?** Try swapping between **CABLE Input** & **CABLE 16in CH**, and the tracker uses your **XM6 headphones**.
 - **Tracking stopped?** Reconnect your headphones, then click **Recenter**.
-- **An error appeared?** Click **Open logs** to find diagnostic files.
 
 Empty `native-*.log` files are normal. They only contain information after certain crashes.
 
